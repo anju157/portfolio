@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Anjana MS | Business Analyst</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ---------- RESET ---------- */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html,body { height:100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #05060a; color: #f5f5f5; line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1100px; margin:0 auto; padding:0 1.4rem; }
+
+/* ---------------- TIMELINE LINE ANIMATION ---------------- */
+.education-timeline {
+  position: relative;
+  padding-left: 2.8rem;
+}
+
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+      to bottom,
+      rgba(79,131,255,0.3),
+      rgba(79,131,255,0.8),
+      rgba(79,131,255,0.3)
+  );
+  animation: lineGlow 3s infinite ease-in-out;
+}
+
+@keyframes lineGlow {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+
+/* ---------------- TIMELINE DOT ---------------- */
+.edu-dot {
+  width: 16px;
+  height: 16px;
+  background: #4f83ff;
+  border-radius: 50%;
+  position: absolute;
+  left: -1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px rgba(79,131,255,0.7);
+  transition: 0.3s ease;
+}
+
+.education-item:hover .edu-dot {
+  box-shadow: 0 0 20px rgba(79,131,255,1), 0 0 40px rgba(79,131,255,0.6);
+  transform: translateY(-50%) scale(1.2);
+}
+
+
+/* ---------------- CARD HOVER GLOW ---------------- */
+.edu-card {
+  transition: all 0.35s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(79,131,255,0.45);
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.4),
+    0 0 18px rgba(79,131,255,0.4);
+}
+
+/* ---------------- FADE-IN SCROLL ANIMATION ---------------- */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: 0.7s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+    /* ---------- GENERAL ---------- */
+    section { padding:4.5rem 0; position:relative; isolation:isolate; }
+    .section-title { font-size:2rem; font-weight:700; margin-bottom:.6rem; }
+    .section-subtitle { opacity:.8; max-width:40rem; margin-bottom:1.2rem; }
+
+    /* ---------- HERO (typewriter) ---------- */
+    .hero-wrapper {
+      display:flex; gap:2.4rem; align-items:center; justify-content:space-between;
+      padding-top:5.2rem;
+    }
+    .hero-left { flex:1; min-width:0; }
+    .hero-right { flex:0 0 320px; display:flex; justify-content:center; align-items:center; }
+    .hero-photo {
+      width:260px; height:260px; border-radius:50%; object-fit:cover;
+      background: rgba(255,255,255,0.06); padding:8px; transition: transform .28s ease, box-shadow .28s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .hero-photo:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(0,0,0,0.65); }
+
+    .typewrap { display:block; }
+    .type-name { font-size:2.4rem; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; }
+    .type-title { margin-top:.35rem; font-size:1.05rem; font-weight:600; color:#a7c0ff; opacity:.95; white-space:nowrap; overflow:hidden; }
+
+    .hero-summary { margin-top:1rem; opacity:.9; max-width:56ch; line-height:1.6; font-size:0.98rem; }
+
+    .hero-social { display:flex; gap:0.9rem; margin-top:1.1rem; }
+    .social-btn {
+      width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      background: rgba(255,255,255,0.04); color:#fff; border:1px solid rgba(255,255,255,0.04);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+    }
+    .social-btn:hover { transform: translateY(-4px); background: rgba(79,131,255,0.16); box-shadow: 0 14px 40px rgba(79,131,255,0.06); }
+
+    /* ---------- PROJECTS (option B: medium stacked, left aligned) ---------- */
+    #projects .projects-list { display:flex; flex-direction:column; gap:1.25rem; align-items:flex-start; }
+    .project-card {
+      display:flex; gap:1.2rem; align-items:flex-start; width:100%; max-width:880px;
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:1.2rem; border-radius:1.05rem;
+      cursor:pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      align-self:flex-start;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(79,131,255,0.45); box-shadow: 0 22px 55px rgba(0,0,0,0.5), 0 0 0 1px rgba(79,131,255,0.12); }
+    .project-thumb { width:160px; height:160px; border-radius:.9rem; overflow:hidden; flex-shrink:0; background:rgba(255,255,255,0.03); }
+    .project-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .project-content { flex:1; max-width:54ch; }
+    .project-tag { font-size:.78rem; opacity:.78; letter-spacing:.06em; text-transform:uppercase; }
+    .project-card h3 { margin-top:.35rem; margin-bottom:.35rem; font-size:1.12rem; }
+    .project-card p { opacity:.92; line-height:1.45; }
+
+/* ---------- SKILLS SECTION ---------- */
+#skills {
+  padding: 4.5rem 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.skill-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 1.6rem;
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(79,131,255,0.45);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Titles */
+.skill-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.skill-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.75;
+  margin-bottom: 1.4rem;
+}
+
+/* Skill bubbles */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tag:hover {
+  background: rgba(79,131,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* Icons (Emoji size fixed) */
+.tag-icon {
+  font-size: 1rem;
+}
+
+
+    /* ---------- PROJECT DETAIL ---------- */
+    .project-detail { padding:4.5rem 0; }
+    .project-detail.hidden { display:none !important; }
+    .project-hero { width:100%; max-height:520px; object-fit:contain; border-radius:1rem; background:rgba(255,255,255,0.04); display:block; margin:1rem 0; }
+    .project-date { opacity:.65; margin-top:.25rem; }
+    .project-points { margin-top:1rem; padding-left:1.2rem; line-height:1.7; }
+    .project-btn { display:inline-block; margin-top:1.2rem; background:linear-gradient(135deg,#2563eb,#1e40af); color:#fff; padding:.8rem 1.1rem; border-radius:.8rem; font-weight:600; text-decoration:none; }
+
+    .back-btn { background:none; border:none; color:#4f83ff; cursor:pointer; margin-bottom:1rem; font-size:1rem; }
+
+    /* slider basics */
+    .slider { position:relative; margin:1rem 0; border-radius:1rem; overflow:hidden; background:#000; }
+    .slider img { width:100%; height:420px; object-fit:contain; display:block; }
+    .slide-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.55); border:none; color:#fff; font-size:1.6rem; padding:.3rem .6rem; cursor:pointer; border-radius:.35rem; }
+    .slide-btn.left { left:10px; } .slide-btn.right { right:10px; }
+    .slide-btn:hover { background:rgba(79,131,255,0.95); }
+
+    /* ---------- EDUCATION (timeline) ---------- */
+    #education .education-timeline { position:relative; display:flex; flex-direction:column; gap:1.6rem; padding-left:1.4rem; }
+    #education .education-timeline::before { content:""; position:absolute; left:14px; top:0; bottom:0; width:2px; background:rgba(255,255,255,0.08); }
+    .education-item { position:relative; }
+    .edu-dot { position:absolute; left:-26px; top:50%; transform:translateY(-50%); width:14px; height:14px; border-radius:50%; background:#4f83ff; box-shadow: 0 0 0 0 rgba(79,131,255,0.0); transition: box-shadow .22s ease; }
+    .edu-card { display:flex; gap:1rem; align-items:flex-start; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:1rem; border-radius:1rem; max-width:880px; }
+    .edu-logo img { width:56px; height:56px; object-fit:contain; border-radius:10px; background:#fff; padding:6px; }
+    .edu-header { display:flex; justify-content:space-between; gap:.6rem; align-items:flex-start; flex-wrap:wrap; }
+    .edu-school { font-size:1.02rem; }
+    .edu-date { background:#fff; color:#111; padding:.28rem .6rem; border-radius:.6rem; font-weight:600; font-size:.78rem; }
+    .edu-cgpa { background:rgba(79,131,255,0.12); color:#4f83ff; padding:.22rem .5rem; border-radius:999px; font-weight:600; font-size:.78rem; }
+
+    /* ---------- EXPERIENCE ---------- */
+    #experience { padding:4.5rem 0; }
+    .experience-card { display:flex; gap:1.6rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:1.4rem; padding:1.4rem; max-width:880px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .experience-card:hover { transform:translateY(-6px); border-color:rgba(79,131,255,0.45); box-shadow:0 22px 55px rgba(0,0,0,0.45); }
+    .ex-logo img { width:80px; height:80px; object-fit:contain; border-radius:12px; background:#fff; padding:8px; }
+    .ex-header { display:flex; justify-content:space-between; gap:.6rem; align-items:flex-start; flex-wrap:wrap; }
+    .ex-company { font-size:1.12rem; font-weight:700; }
+    .ex-role { font-size:1.02rem; font-weight:600; opacity:.95; }
+    .ex-bullets { margin-top:1rem; padding-left:1.2rem; line-height:1.6; }
+
+    /* ---------- SKILLS ---------- */
+    #skills .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; max-width:1100px; }
+    .skill-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:1rem; border-radius:1rem; transition:transform .22s ease, box-shadow .22s; }
+    .skill-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.45); border-color:rgba(79,131,255,0.35); }
+    .tag { background:rgba(255,255,255,0.02); padding:.35rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,0.04); font-size:.9rem; }
+
+    /* ---------- CONTACT + FOOTER ---------- */
+    .contact-cards { display:grid; gap:1rem; max-width:880px; }
+    .contact-card { display:flex; gap:1rem; align-items:center; padding:1rem; border-radius:.9rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); transition: transform .18s; }
+    .contact-card:hover { transform:translateY(-4px); }
+    .contact-icon { width:46px; height:46px; border-radius:50%; display:flex; justify-content:center; align-items:center; background:rgba(79,131,255,0.12); color:#4f83ff; font-weight:700; }
+    footer { padding-top:3rem; background:radial-gradient(circle at top left, rgba(79,131,255,0.06), transparent 60%); }
+
+    /* ---------- ANIMATIONS / RESPONSIVE ---------- */
+    .animate-on-scroll { opacity:0; transform:translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:950px){
+      .project-thumb { width:120px; height:120px; }
+      .hero-right { flex:0 0 220px; }
+      #skills .skills-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 1rem; }
+    }
+    @media (max-width:680px){
+      .hero-wrapper { flex-direction:column-reverse; text-align:center; gap:1.2rem; }
+      .hero-photo { width:200px; height:200px; }
+      .project-thumb { width:100%; height:220px; border-radius:.9rem; }
+      .project-card { flex-direction:column; align-items:stretch; }
+      .edu-card, .experience-card { flex-direction:column; align-items:stretch; }
+    }
+
+/* ===== GRADIENT GLOW BLOBS ===== */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-blobs .blob {
+  position: absolute;
+  width: 1200px;
+  height: 1200px;
+  filter: blur(120px);
+  opacity: 0.55;
+}
+
+/* Left blue diagonal glow */
+.bg-blobs .blob.blue {
+  top: -450px;
+  left: -500px;
+  background: radial-gradient(
+    ellipse at 25% 25%,
+    rgba(37, 99, 235, 0.95),
+    rgba(37, 99, 235, 0.55),
+    rgba(37, 99, 235, 0.15),
+    transparent 72%
+  );
+}
+
+/* Right purple diagonal glow */
+.bg-blobs .blob.purple {
+  bottom: -550px;
+  right: -500px;
+  background: radial-gradient(
+    ellipse at 75% 75%,
+    rgba(147, 51, 234, 0.95),
+    rgba(147, 51, 234, 0.55),
+    rgba(147, 51, 234, 0.15),
+    transparent 72%
+  );
+}
+
+/* Dark center vignette for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0.15),
+    rgba(0,0,0,0.55) 60%,
+    rgba(0,0,0,0.85) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------- TOP NAV ---------- */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,6,10,0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  color: #a7c0ff;
+}
+
+.nav-resume {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(79,131,255,0.15);
+  border: 1px solid rgba(79,131,255,0.4);
+  font-size: 0.85rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- MOBILE NAV ---------- */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    left: 0;
+    background: rgba(5,6,10,0.95);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<!-- Background Blobs -->
+<div class="bg-blobs">
+  <span class="blob blue"></span>
+  <span class="blob purple"></span>
+</div>
+
+<!-- TOP NAVIGATION -->
+<header class="top-nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">Anjana MS</div>
+
+    <nav class="nav-links">
+      <a href="#top">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="Anjana MS.pdf" download class="nav-resume">Resume</a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </nav>
+  </div>
+</header>
+ 
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-wrapper">
+      <!-- left -->
+      <div class="hero-left">
+        <div class="typewrap">
+          <div class="type-name" id="type-name"></div>
+          <div class="type-title" id="type-title"></div>
+        </div>
+
+        <p class="hero-summary">
+          Results-driven Business Analyst with a strong foundation in data analytics, process improvement,
+          and business strategy. Experienced in translating complex data into clear, actionable insights using
+          Python, SQL, Power BI, and Tableau. Skilled at identifying business problems, gathering requirements,
+          mapping processes, and developing data-backed recommendations that support informed decision-making.
+          Adept at collaborating with cross-functional teams, improving operational efficiency, and contributing
+          to impactful business outcomes.
+        </p>
+
+        <div class="hero-social" aria-label="social-links">
+          <a class="social-btn" target="_blank" href="https://www.linkedin.com/in/masean123/">in</a>
+          <a class="social-btn" target="_blank" href="https://github.com/anju157">🐙</a>
+          <a class="social-btn" href="mailto:anjana81.aa@gmail.com">✉</a>
+        </div>
+      </div>
+
+      <!-- right -->
+      <div class="hero-right">
+        <img src="anjana.jpg" alt="Anjana MS" class="hero-photo" id="hero-photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="experience-card animate-on-scroll">
+        <div class="ex-logo">
+          <img src="nyschey-logo.png" alt="Nyschey Ltd">
+        </div>
+        <div class="ex-content">
+          <div class="ex-header">
+            <div>
+              <div class="ex-company">Nyschey Ltd T/a O2AI — London</div>
+              <div class="ex-role">Management Trainee, Data Analytics & Market Research (Biotech)</div>
+            </div>
+            <div class="ex-date">Jan 2025 – Apr 2025</div>
+          </div>
+          <ul class="ex-bullets">
+            <li>Developed interactive dashboards using Tableau and SQL, improving reporting accuracy and reducing manual effort by 20%.</li>
+            <li>Conducted competitor analysis on 20+ industry players using Python & Excel and delivered SWOT insights for pricing and market entry.</li>
+            <li>Analyzed sales trend inconsistencies and presented recommendations that improved forecasting accuracy and resource allocation.</li>
+            <li>Performed EDA on biotech mock genomic datasets to identify biomarker-candidate clusters supporting hypothesis generation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="experience-card animate-on-scroll">
+        <div class="ex-logo">
+          <img src="durga-logo.png" alt="Durga Enterprises">
+        </div>
+        <div class="ex-content">
+          <div class="ex-header">
+            <div>
+              <div class="ex-company">Durga Enterprises — India</div>
+              <div class="ex-role">Operations & Reporting Intern — Finance & HR</div>
+            </div>
+            <div class="ex-date">May 2022 – Oct 2022</div>
+          </div>
+          <ul class="ex-bullets">
+            <li>Processed 30+ employee records ensuring compliance and accurate monthly filings.</li>
+            <li>Managed 20+ invoices and E-way bills, improving billing accuracy and reducing processing time by 20%.</li>
+            <li>Prepared monthly financial reports in Tally ERP to support audit readiness and GST filings.</li>
+            <li>Introduced documentation workflows that reduced manual reporting time by 15%.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">Selected analytics and business intelligence projects. Click a card to open the project overview.</p>
+
+      <div class="projects-list">
+        <!-- CMS -->
+        <div class="project-card animate-on-scroll" data-project="cms">
+          <div class="project-thumb"><img src="cms-dashboard.png" alt="CMS Doctor Analytics"></div>
+          <div class="project-content">
+            <div class="project-tag">Power BI Dashboard</div>
+            <h3>CMS Doctor Analytics</h3>
+            <p>Analytics using CMS Open Payments to uncover doctor–manufacturer financial relationships and risk analysis.</p>
+          </div>
+        </div>
+
+        <!-- AIRBNB -->
+        <div class="project-card animate-on-scroll" data-project="airbnb">
+          <div class="project-thumb"><img src="airbnb-cover.png" alt="Chicago Airbnb"></div>
+          <div class="project-content">
+            <div class="project-tag">Tableau Dashboard</div>
+            <h3>Chicago Airbnb Analysis</h3>
+            <p>Interactive Tableau dashboards exploring customer behaviour, pricing trends and host performance across Chicago.</p>
+          </div>
+        </div>
+
+        <!-- CHOCO -->
+        <div class="project-card animate-on-scroll" data-project="choco">
+          <div class="project-thumb"><img src="choco-cover.png" alt="Chocolate Sales Forecasting"></div>
+          <div class="project-content">
+            <div class="project-tag">Python · Machine Learning</div>
+            <h3>Chocolate Sales Forecasting</h3>
+            <p>Sales performance analysis and forecasting using Python, Pandas, Matplotlib, Seaborn and tree-based models.</p>
+          </div>
+        </div>
+
+        <!-- SQL -->
+        <div class="project-card animate-on-scroll" data-project="sql">
+          <div class="project-thumb"><img src="sql-cover.png" alt="Retail DB Design"></div>
+          <div class="project-content">
+            <div class="project-tag">SQL · Database Design</div>
+            <h3>Retail Database Design (Foxcore)</h3>
+            <p>End-to-end SQL database design: conceptual, logical and physical modeling supporting analytics and operations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT DETAILS (each hidden by default) -->
+  <section id="project-cms" class="project-detail hidden">
+    <div class="container">
+      <button class="back-btn" data-back>← Back to Projects</button>
+      <h2>CMS Doctor Analytics using Power BI</h2>
+      <div class="project-date">September 2025</div>
+      <img src="cms-dashboard.png" class="project-hero" alt="CMS">
+      <h3>Project Overview</h3>
+      <p>Designed interactive Power BI dashboards to analyze payments between providers and manufacturers (CMS Open Payments).</p>
+      <ul class="project-points">
+        <li>Built Doctor Profile & Risk Analysis dashboards with peer comparison and dynamic KPIs (Product-Related %, Trust Badge).</li>
+        <li>Detected outliers and correlated industry patterns with doctor-level profiles to flag potential compliance risks.</li>
+        <li>Used DAX, drill-through and advanced filtering for actionable insights.</li>
+      </ul>
+      <a target="_blank" href="https://github.com/anju157/CMS-Doctor-Analytics" class="project-btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <section id="project-airbnb" class="project-detail hidden">
+    <div class="container">
+      <button class="back-btn" data-back>← Back to Projects</button>
+      <h2>Chicago Airbnb Analysis using Tableau</h2>
+      <div class="project-date">February 2025</div>
+      <div class="slider">
+        <button class="slide-btn left" id="airbnb-prev" type="button">‹</button>
+        <img id="airbnb-slider-image" src="airbnb-1.png" alt="Airbnb">
+        <button class="slide-btn right" id="airbnb-next" type="button">›</button>
+      </div>
+      <h3>Project Overview</h3>
+      <p>Interactive Tableau suite: Customer, Property, Pricing, Host dashboards using LODs, parameters and advanced visuals.</p>
+      <ul class="project-points">
+        <li>Maps, KPI cards, heatmaps and ranking charts to explore listing and host behaviour.</li>
+        <li>Identified top-performing neighbourhoods and pricing patterns by availability.</li>
+      </ul>
+      <a target="_blank" href="https://github.com/anju157/airbnb-chicago-tableau-dashboard-" class="project-btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <section id="project-choco" class="project-detail hidden">
+    <div class="container">
+      <button class="back-btn" data-back>← Back to Projects</button>
+      <h2>Forecasting & Performance Analysis for Chocolate Sales</h2>
+      <div class="project-date">January 2025</div>
+      <div class="slider">
+        <button class="slide-btn left" id="choco-prev" type="button">‹</button>
+        <img id="choco-slider-image" src="choco-1.png" alt="Chocolate ML">
+        <button class="slide-btn right" id="choco-next" type="button">›</button>
+      </div>
+      <h3>Project Overview</h3>
+      <p>End-to-end sales analysis & ML forecasting for a chocolate company using Python (Pandas, Matplotlib, Seaborn).</p>
+      <ul class="project-points">
+        <li>Exploratory analysis to determine revenue drivers and data issues.</li>
+        <li>Built and evaluated Random Forest and Decision Tree models; addressed class imbalance to improve performance.</li>
+      </ul>
+      <a target="_blank" href="https://github.com/anju157" class="project-btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <section id="project-sql" class="project-detail hidden">
+    <div class="container">
+      <button class="back-btn" data-back>← Back to Projects</button>
+      <h2>Database Design for Foxcore Retail Enterprises</h2>
+      <div class="project-date">April 2024</div>
+      <div class="slider">
+        <button class="slide-btn left" id="sql-prev" type="button">‹</button>
+        <img id="sql-slider-image" src="sql-1.png" alt="SQL">
+        <button class="slide-btn right" id="sql-next" type="button">›</button>
+      </div>
+      <h3>Project Overview</h3>
+      <p>Designed normalized schemas and implemented constraints, indexing and keys to support analytics and transactions.</p>
+      <ul class="project-points">
+        <li>ER diagrams, normalized schemas and constraints for sales, products and reporting tables.</li>
+        <li>Indexed key columns and designed for historical tracking and forecasting workflows.</li>
+      </ul>
+      <a target="_blank" href="https://github.com/anju157" class="project-btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="education-timeline">
+        <div class="education-item fade-in-up">
+          <div class="edu-dot"></div>
+          <div class="edu-card">
+            <div class="edu-logo"><img src="illinois-tech.png" alt="IIT"></div>
+            <div class="edu-content">
+              <div class="edu-header">
+                <div class="edu-school"><strong>Stuart School Of Business, Illinois Institute of Technology</strong>, Chicago, IL</div>
+                <div class="edu-date">Aug 2023 – May 2025</div>
+              </div>
+              <div class="edu-degree">MBA in Business Analytics <span class="edu-cgpa">CGPA: 3.5 / 4</span></div>
+              <p class="edu-coursework">Aid to Decision Making, Financial Statement Analysis, SQL, Strategic Management, Marketing, Micro-Economics and Game Theory, Social Media Analytics, Leadership and Organization, Data Science, Predictive Analytics, Visual Analytics, Operations and Process Management.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="education-item fade-in-up">
+          <div class="edu-dot"></div>
+          <div class="edu-card">
+            <div class="edu-logo"><img src="wcc-logo.png" alt="WCC"></div>
+            <div class="edu-content">
+              <div class="edu-header">
+                <div class="edu-school"><strong>Women’s Christian College</strong>, Chennai, India</div>
+                <div class="edu-date">Aug 2020 – May 2023</div>
+              </div>
+              <div class="edu-degree">B.Com in Computer Applications <span class="edu-cgpa">GPA: 3.8 / 4</span></div>
+              <p class="edu-coursework">Corporate Accounting, HTML, CSS, Java, Python, Business Law, Company Law, E-commerce.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills & Expertise</h2>
+    <p class="section-subtitle">
+      How I analyze problems, make decisions, and deliver outcomes.
+    </p>
+
+    <div class="skills-grid">
+
+      <!-- ANALYZE -->
+      <div class="skill-card animate-on-scroll">
+        <h3 class="skill-title">Analyze</h3>
+        <p class="skill-subtitle">Data, analytics & technical depth</p>
+
+        <div class="skill-tags">
+          <span class="tag"><span class="tag-icon">🐍</span> Python (NumPy, Pandas)</span>
+          <span class="tag"><span class="tag-icon">📊</span> Matplotlib</span>
+          <span class="tag"><span class="tag-icon">📈</span> Seaborn</span>
+          <span class="tag"><span class="tag-icon">🤖</span> Machine Learning</span>
+          <span class="tag"><span class="tag-icon">🔍</span> EDA</span>
+          <span class="tag"><span class="tag-icon">🧮</span> Data Modeling</span>
+        </div>
+      </div>
+
+      <!-- DECIDE -->
+      <div class="skill-card animate-on-scroll">
+        <h3 class="skill-title">Decide</h3>
+        <p class="skill-subtitle">Business analysis & decision support</p>
+
+        <div class="skill-tags">
+          <span class="tag"><span class="tag-icon">🧠</span> Requirement Gathering</span>
+          <span class="tag"><span class="tag-icon">🗺️</span> Process Mapping</span>
+          <span class="tag"><span class="tag-icon">🧪</span> UAT Testing</span>
+          <span class="tag"><span class="tag-icon">🔍</span> Root Cause Analysis</span>
+        </div>
+      </div>
+
+      <!-- DELIVER -->
+      <div class="skill-card animate-on-scroll">
+        <h3 class="skill-title">Deliver</h3>
+        <p class="skill-subtitle">Tools, dashboards & execution</p>
+
+        <div class="skill-tags">
+          <span class="tag"><span class="tag-icon">📊</span> Power BI</span>
+          <span class="tag"><span class="tag-icon">📈</span> Tableau</span>
+          <span class="tag"><span class="tag-icon">🐘</span> PostgreSQL</span>
+          <span class="tag"><span class="tag-icon">📑</span> Excel</span>
+          <span class="tag"><span class="tag-icon">📌</span> Jira</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title contact-title">Let’s <span>Connect</span></h2>
+      <p class="contact-subtitle">I’m open to discussing business analysis and data analytics projects, and I'm available for interviews and collaborations.</p>
+
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:anjana81.aa@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div><div class="contact-label">EMAIL</div><div class="contact-value">anjana81.aa@gmail.com</div></div>
+        </a>
+
+        <a class="contact-card" target="_blank" href="https://www.linkedin.com/in/masean123/">
+          <div class="contact-icon">in</div>
+          <div><div class="contact-label">LINKEDIN</div><div class="contact-value">View Profile</div></div>
+        </a>
+
+        <a class="contact-card" target="_blank" href="https://github.com/anju157?tab=repositories">
+          <div class="contact-icon">🐙</div>
+          <div><div class="contact-label">GITHUB</div><div class="contact-value">View Work</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-top" style="display:flex;justify-content:space-between;align-items:flex-start;padding-top:1.2rem;">
+    <div>
+      <h2 class="footer-name">Anjana MS</h2>
+      <p class="footer-role">Business Analyst</p>
+    </div>
+    <div style="text-align:right;">
+      <div class="footer-label" style="opacity:.85;margin-bottom:.4rem;">Download Resume</div>
+      <a href="Anjana MS.pdf" download class="footer-btn">
+        Download Resume ↓
+      </a>
+    </div>
+  </div>
+
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0 3rem 0;color:rgba(255,255,255,0.7);font-size:.9rem">
+    <div>© 2025 Anjana MS. All rights reserved.</div>
+    <div style="display:flex;gap:1rem">
+      <a target="_blank" href="https://www.linkedin.com/in/masean123/">in</a>
+      <a target="_blank" href="https://github.com/anju157?tab=repositories">🐙</a>
+      <a href="mailto:anjana81.aa@gmail.com">✉</a>
+    </div>
+    <div><a href="#top" style="color:rgba(255,255,255,0.85)">Back to Top ↑</a></div>
+  </div>
+</footer>
+<script>
+
+
+/* IntersectionObserver for scroll animation */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.18 });
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+/* Project open/close logic (cards use data-project attr) */
+const projectsSection = document.getElementById('projects');
+const projectCards = document.querySelectorAll('.project-card');
+const backButtons = document.querySelectorAll('[data-back]');
+
+function showProjectsList() {
+  // show projects and hide all details
+  document.querySelectorAll('.project-detail').forEach(s => s.classList.add('hidden'));
+  if (projectsSection) projectsSection.classList.remove('hidden');
+  window.scrollTo({ top: projectsSection ? projectsSection.offsetTop - 20 : 0, behavior: 'smooth' });
+}
+
+function openProject(id) {
+  if (!projectsSection) return;
+  // hide projects list
+  projectsSection.classList.add('hidden');
+  // hide all detail sections
+  document.querySelectorAll('.project-detail').forEach(s => s.classList.add('hidden'));
+  const target = document.getElementById('project-' + id);
+  if (target) {
+    target.classList.remove('hidden');
+    window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+  } else {
+    alert('Project not found: ' + id);
+    showProjectsList();
+  }
+}
+
+/* wire project cards */
+projectCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.getAttribute('data-project');
+    if (id) openProject(id);
+  });
+});
+backButtons.forEach(btn => { btn.addEventListener('click', showProjectsList); });
+
+/* Slider helper factory */
+function makeSlider(imgId, prevId, nextId, images) {
+  let idx = 0;
+  const imgEl = document.getElementById(imgId);
+  const prev = document.getElementById(prevId);
+  const next = document.getElementById(nextId);
+  if (!imgEl) return;
+  const update = () => { imgEl.src = images[idx]; };
+  if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + images.length) % images.length; update(); });
+  if (next) next.addEventListener('click', () => { idx = (idx + 1) % images.length; update(); });
+}
+
+/* Provide arrays - ensure files exist with these names */
+makeSlider('airbnb-slider-image','airbnb-prev','airbnb-next',['airbnb-1.png','airbnb-2.png','airbnb-3.png','airbnb-4.png']);
+makeSlider('choco-slider-image','choco-prev','choco-next',['choco-1.png','choco-2.png','choco-3.png']);
+makeSlider('sql-slider-image','sql-prev','sql-next',['sql-1.png','sql-2.png','sql-3.png']);
+
+/* ---------- Typewriter: name THEN title (plays once, medium speed) ---------- */
+const nameText = "Anjana MS";
+const titleText = "Business Analyst | BI & Data Analytics driving insight-led decision making";
+
+const nameEl = document.getElementById('type-name');
+const titleEl = document.getElementById('type-title');
+
+function typeOnce(element, text, speed = 90) {
+  return new Promise(resolve => {
+    element.textContent = "";
+    let i = 0;
+    function step() {
+      if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        resolve();
+      }
+    }
+    step();
+  });
+}
+
+(async function runTypewriter(){
+  try {
+    await typeOnce(nameEl, nameText, 100);   // name speed (medium)
+    await new Promise(r => setTimeout(r, 260)); // brief pause
+    await typeOnce(titleEl, titleText, 55);  // title slightly faster
+  } catch(e){}
+})();
+
+const eduObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in-up").forEach(el => {
+  eduObserver.observe(el);
+});
+
+/* Defensive: ensure clicking resume link fails gracefully if file missing */
+
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+}
+
+// Force page to start at top on refresh
+window.onbeforeunload = function () {
+  window.scrollTo(0, 0);
+};
+
+</script>
+</body>
+</html>
